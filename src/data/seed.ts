@@ -94,7 +94,7 @@ export function buildSeed(): DB {
   ];
 
   return {
-    version: 1,
+    version: 2,
     locations: seedLocations,
     users: seedUsers,
     tasks,
@@ -103,7 +103,7 @@ export function buildSeed(): DB {
     settings: {
       submitDue: { day: -1, time: '18:00' },
       reviewDue: { day: 0, time: '12:00' },
-      lockTime: '15:00',
+      lockTime: '14:00', // edits close Wed 2 PM IST; meeting at 3 PM
       meetingEnd: '16:00',
     },
   };

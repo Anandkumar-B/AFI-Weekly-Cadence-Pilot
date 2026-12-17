@@ -5,6 +5,8 @@ import { currentWeekId, fmtDate, fmtDateTime, todayIST } from '../lib/dates';
 import { tasksForWeek, updateFor, ageing, isOverdue, POINT_TYPES, STATUSES } from '../lib/tasks';
 import { StatusPill } from '../components/Status';
 import { useAuth } from '../auth';
+import { useIsMobile } from '../lib/mobile';
+import { addDays } from '../lib/dates';
 
 export default function Entry() {
   const db = useDB();
@@ -15,7 +17,12 @@ export default function Entry() {
   const [editing, setEditing] = useState<Task | null>(null);
   const lw = locationWeek(wk, code);
   const locked = isLocked(wk);
-  const tasks = tasksForWeek(db.tasks, code, wk);
+  const mobile = useIsMobile();
+  const [range, setRange] = useState<'month' | 'all'>(mobile ? 'month' : 'all');
+  const monthEnd = addDays(todayIST(), 30);
+  const weekTasks = tasksForWeek(db.tasks, code, wk);
+  // "Next 30 days": points due within the coming month, plus anything overdue, on hold or without a target.
+  const tasks = range === 'all' ? weekTasks : weekTasks.filter((t) => !t.targetDate || t.targetDate <= monthEnd || t.status === 'On hold');
   const loc = db.locations.find((l) => l.code === code)!;
   const pendingCopies = tasks.filter((t) => updateFor(t, wk).copied).length;
 
@@ -43,8 +50,12 @@ export default function Entry() {
           </select>
         </label>
       )}
+      <div className="seg">
+        <button className={range === 'month' ? 'on' : ''} onClick={() => setRange('month')}>Next 30 days</button>
+        <button className={range === 'all' ? 'on' : ''} onClick={() => setRange('all')}>All points ({weekTasks.length})</button>
+      </div>
       {lw.sentBack && <p className="comment warn">Sent back by manager: {lw.managerComment}</p>}
-      {locked && <p className="comment">This week is locked for the meeting. Editing reopens on Thursday.</p>}
+      {locked && <p className="comment">Updates closed at Wednesday 2 PM IST for the meeting. Editing reopens on Thursday.</p>}
       {pendingCopies > 0 && !locked && <p className="muted">{pendingCopies} point(s) still show last week's update. Edit them to give this week's status.</p>}
 
       <div className="cards">

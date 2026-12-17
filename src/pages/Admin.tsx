@@ -43,7 +43,7 @@ export default function Admin() {
         <div className="grid3">
           <label>Team submit (Tuesday)<input type="time" value={s.submitDue.time} onChange={(e) => saveSettings({ ...s, submitDue: { ...s.submitDue, time: e.target.value } })} /></label>
           <label>Manager review (Wednesday)<input type="time" value={s.reviewDue.time} onChange={(e) => saveSettings({ ...s, reviewDue: { ...s.reviewDue, time: e.target.value } })} /></label>
-          <label>Lock / meeting start (Wednesday)<input type="time" value={s.lockTime} onChange={(e) => saveSettings({ ...s, lockTime: e.target.value })} /></label>
+          <label>Edits close (Wednesday)<input type="time" value={s.lockTime} onChange={(e) => saveSettings({ ...s, lockTime: e.target.value })} /></label>
         </div>
       </div>
 

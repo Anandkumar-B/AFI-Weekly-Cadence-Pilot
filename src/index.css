@@ -65,3 +65,8 @@ table.big td { font-size: 16px; } .num { text-align: right; white-space: nowrap;
   .filters label { min-width: 45%; }
   .right { text-align: left; }
 }
+.tile-big { gap: 10px; padding: 16px; margin: 12px 0; }
+.count.plain { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.button.block { display: block; text-align: center; padding: 14px; font-size: 16px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 8px 0 12px; }
+.seg button { border: none; border-radius: 0; } .seg button.on { background: var(--brand); color: #fff; }

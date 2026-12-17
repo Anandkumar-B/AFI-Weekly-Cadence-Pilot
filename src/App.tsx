@@ -1,5 +1,6 @@
 import { HashRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth, canPresent } from './auth';
+import { useIsMobile } from './lib/mobile';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Presenter from './pages/Presenter';
@@ -11,7 +12,9 @@ import Admin from './pages/Admin';
 function Shell() {
   const { user, logout } = useAuth();
   if (!user) return <Login />;
-  const present = canPresent(user);
+  // On mobile, location users get only their own dashboard, their points, and (managers) review.
+  const mobileLocal = useIsMobile() && !!user.locationCode;
+  const present = canPresent(user) && !mobileLocal;
   const canReview = user.role === 'manager' || user.role === 'admin';
   const canEnter = user.role === 'member' || user.role === 'manager' || user.role === 'admin';
   return (
