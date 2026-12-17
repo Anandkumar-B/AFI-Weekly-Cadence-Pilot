@@ -14,8 +14,8 @@ function load(): DB {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const saved = JSON.parse(raw) as DB;
-      // Location list changed in v3: start the demo data fresh.
-      if (saved.version >= 3) return saved;
+      // Location list changed in v4: start the demo data fresh.
+      if (saved.version >= 4) return saved;
     }
   } catch { /* ignore */ }
   const fresh = buildSeed();

@@ -6,21 +6,21 @@ const L = (code: string, country: string, state: string, city: string, location:
   ({ code, country, state, city, location, building, floor, active: true });
 
 export const seedLocations: Location[] = [
-  // Anand's 14 locations. Rows marked TBD still need their state, city and building.
+  // The 14 locations. International sites use the country name for every level.
   L('CHN-ONE', 'India', 'Tamil Nadu', 'Chennai', 'Chennai One', 'Chennai One'),
   L('CHN-FTL', 'India', 'Tamil Nadu', 'Chennai', 'Featherlite', 'Featherlite'),
-  L('CBE', 'India', 'Tamil Nadu', 'Coimbatore', 'Coimbatore', 'TBD'),
-  L('MLR', 'India', 'Karnataka', 'Mangalore', 'Mangalore', 'TBD'),
-  L('HYD', 'India', 'Telangana', 'Hyderabad', 'Hyderabad', 'TBD'),
-  L('LOMA', 'India', 'TBD', 'TBD', 'Loma', 'Loma'),
+  L('CBE', 'India', 'Tamil Nadu', 'Coimbatore', 'Coimbatore', 'Coimbatore'),
+  L('MLR', 'India', 'Karnataka', 'Mangalore', 'Mangalore', 'Mangalore'),
+  L('HYD', 'India', 'Telangana', 'Hyderabad', 'Hyderabad', 'Hyderabad'),
+  L('LOMA', 'India', 'Maharashtra', 'Mumbai', 'Loma', 'Loma'),
   L('MBP152', 'India', 'Maharashtra', 'Navi Mumbai', 'MBP 152', 'MBP 152'),
   L('MBP157', 'India', 'Maharashtra', 'Navi Mumbai', 'MBP 157', 'MBP 157'),
-  L('PUN', 'India', 'Maharashtra', 'Pune', 'Pune', 'TBD'),
-  L('NAG', 'India', 'Maharashtra', 'Nagpur', 'Nagpur', 'TBD'),
-  L('BHO', 'India', 'Madhya Pradesh', 'Bhopal', 'Bhopal', 'TBD'),
-  L('PH', 'Philippines', 'TBD', 'TBD', 'Philippines', 'TBD'),
-  L('EG', 'Egypt', 'TBD', 'TBD', 'Egypt', 'TBD'),
-  L('MX', 'Mexico', 'TBD', 'TBD', 'Mexico', 'TBD'),
+  L('PUN', 'India', 'Maharashtra', 'Pune', 'Pune', 'Pune'),
+  L('NAG', 'India', 'Maharashtra', 'Nagpur', 'Nagpur', 'Nagpur'),
+  L('BHO', 'India', 'Madhya Pradesh', 'Bhopal', 'Bhopal', 'Bhopal'),
+  L('PH', 'Philippines', 'Philippines', 'Philippines', 'Philippines', 'Philippines'),
+  L('EG', 'Egypt', 'Egypt', 'Egypt', 'Egypt', 'Egypt'),
+  L('MX', 'Mexico', 'Mexico', 'Mexico', 'Mexico', 'Mexico'),
 ];
 
 const slug = (code: string) => code.toLowerCase();
@@ -91,7 +91,7 @@ export function buildSeed(): DB {
   ];
 
   return {
-    version: 3,
+    version: 4,
     locations: seedLocations,
     users: seedUsers,
     tasks,
