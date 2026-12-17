@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// base must match the GitHub repository name for GitHub Pages.
-export default defineConfig({ plugins: [react()], base: '/afi-weekly-cadence/' });
+// Relative base: works on GitHub Pages whatever the repo name's letter case (routes use the URL hash).
+export default defineConfig({ plugins: [react()], base: './' });
