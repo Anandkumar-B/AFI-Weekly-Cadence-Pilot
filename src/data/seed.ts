@@ -6,24 +6,21 @@ const L = (code: string, country: string, state: string, city: string, location:
   ({ code, country, state, city, location, building, floor, active: true });
 
 export const seedLocations: Location[] = [
-  L('IN-CHN-01', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 1', 'Chennai One', 'Floor 3'),
-  L('IN-CHN-02', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 2', 'Tower B'),
-  L('IN-CHN-03', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 3', 'Block C', 'Floor 1'),
-  L('IN-CBE-01', 'India', 'Tamil Nadu', 'Coimbatore', 'Coimbatore Site 1', 'Building 1'),
-  L('IN-BLR-01', 'India', 'Karnataka', 'Bengaluru', 'Bengaluru Site 1', 'Building 1', 'Floor 5'),
-  L('IN-BLR-02', 'India', 'Karnataka', 'Bengaluru', 'Bengaluru Site 2', 'Building 2'),
-  L('IN-MYS-01', 'India', 'Karnataka', 'Mysuru', 'Mysuru Site 1', 'Building 1'),
-  L('IN-MUM-01', 'India', 'Maharashtra', 'Mumbai', 'Mumbai Site 1', 'Building 1', 'Floor 8'),
-  L('IN-MUM-02', 'India', 'Maharashtra', 'Navi Mumbai', 'Navi Mumbai Site 1', 'Building 1'),
-  L('IN-PUN-01', 'India', 'Maharashtra', 'Pune', 'Pune Site 1', 'Building 1'),
-  L('IN-HYD-01', 'India', 'Telangana', 'Hyderabad', 'Hyderabad Site 1', 'Building 1', 'Floor 2'),
-  L('IN-NOI-01', 'India', 'Uttar Pradesh', 'Noida', 'Noida Site 1', 'Building 1'),
-  L('IN-GGN-01', 'India', 'Haryana', 'Gurugram', 'Gurugram Site 1', 'Building 1'),
-  L('IN-KOL-01', 'India', 'West Bengal', 'Kolkata', 'Kolkata Site 1', 'Building 1'),
-  L('IN-KOC-01', 'India', 'Kerala', 'Kochi', 'Kochi Site 1', 'Building 1'),
-  L('EG-CAI-01', 'Egypt', 'Cairo Governorate', 'Cairo', 'Egypt Site 1', 'Building 1'),
-  L('PH-MNL-01', 'Philippines', 'Metro Manila', 'Manila', 'Philippines Site 1', 'Building 1'),
-  L('MX-MEX-01', 'Mexico', 'Mexico City', 'Mexico City', 'Mexico Site 1', 'Building 1'),
+  // Anand's 14 locations. Rows marked TBD still need their state, city and building.
+  L('CHN-ONE', 'India', 'Tamil Nadu', 'Chennai', 'Chennai One', 'Chennai One'),
+  L('CHN-FTL', 'India', 'Tamil Nadu', 'Chennai', 'Featherlite', 'Featherlite'),
+  L('CBE', 'India', 'Tamil Nadu', 'Coimbatore', 'Coimbatore', 'TBD'),
+  L('MLR', 'India', 'Karnataka', 'Mangalore', 'Mangalore', 'TBD'),
+  L('HYD', 'India', 'Telangana', 'Hyderabad', 'Hyderabad', 'TBD'),
+  L('LOMA', 'India', 'TBD', 'TBD', 'Loma', 'Loma'),
+  L('MBP152', 'India', 'Maharashtra', 'Navi Mumbai', 'MBP 152', 'MBP 152'),
+  L('MBP157', 'India', 'Maharashtra', 'Navi Mumbai', 'MBP 157', 'MBP 157'),
+  L('PUN', 'India', 'Maharashtra', 'Pune', 'Pune', 'TBD'),
+  L('NAG', 'India', 'Maharashtra', 'Nagpur', 'Nagpur', 'TBD'),
+  L('BHO', 'India', 'Madhya Pradesh', 'Bhopal', 'Bhopal', 'TBD'),
+  L('PH', 'Philippines', 'TBD', 'TBD', 'Philippines', 'TBD'),
+  L('EG', 'Egypt', 'TBD', 'TBD', 'Egypt', 'TBD'),
+  L('MX', 'Mexico', 'TBD', 'TBD', 'Mexico', 'TBD'),
 ];
 
 const slug = (code: string) => code.toLowerCase();
@@ -94,7 +91,7 @@ export function buildSeed(): DB {
   ];
 
   return {
-    version: 2,
+    version: 3,
     locations: seedLocations,
     users: seedUsers,
     tasks,
