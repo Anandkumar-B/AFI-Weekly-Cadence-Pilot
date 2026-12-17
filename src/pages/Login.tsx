@@ -21,9 +21,9 @@ export default function Login() {
           <ul>
             <li><code>anand</code> admin and presenter</li>
             <li><code>presenter</code> presenter only</li>
-            <li><code>mgr.chn-one</code> location manager, Chennai One</li>
-            <li><code>tm.chn-ftl</code> team member, Featherlite</li>
-            <li>Same pattern for every location code, for example <code>tm.mbp152</code> or <code>mgr.eg</code></li>
+            <li><code>Chennaione_mgr</code> location manager, Chennai One</li>
+            <li><code>Featherlite_tm</code> team member, Featherlite</li>
+            <li>Same pattern for every location code, for example <code>MBP152_mgr</code> or <code>Egypt_tm</code></li>
           </ul>
         </details>
       </form>

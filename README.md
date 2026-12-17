@@ -13,10 +13,10 @@ The Supabase database (shared data, real logins, reminders, Power BI feed) comes
 | --- | --- |
 | `anand` | Admin and presenter |
 | `presenter` | Presenter |
-| `mgr.chn-one` | Location manager, Chennai One |
-| `tm.chn-ftl` | Team member, Featherlite |
+| `Chennaione_mgr` | Location manager, Chennai One |
+| `Featherlite_tm` | Team member, Featherlite |
 
-Every location follows the same pattern, for example `tm.mbp152` or `mgr.eg`.
+Every location follows the same pattern, location name without spaces plus `_mgr` or `_tm`, for example `MBP152_mgr` or `Egypt_tm`.
 
 ## Screens
 

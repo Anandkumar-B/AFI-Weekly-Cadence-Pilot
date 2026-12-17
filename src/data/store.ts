@@ -15,7 +15,7 @@ function load(): DB {
     if (raw) {
       const saved = JSON.parse(raw) as DB;
       // Location list changed in v4: start the demo data fresh.
-      if (saved.version >= 4) return saved;
+      if (saved.version >= 5) return saved;
     }
   } catch { /* ignore */ }
   const fresh = buildSeed();

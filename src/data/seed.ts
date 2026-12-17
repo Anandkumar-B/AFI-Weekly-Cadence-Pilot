@@ -23,14 +23,19 @@ export const seedLocations: Location[] = [
   L('MX', 'Mexico', 'Mexico', 'Mexico', 'Mexico', 'Mexico'),
 ];
 
-const slug = (code: string) => code.toLowerCase();
+// Dummy names: location name without spaces + _mgr / _tm, e.g. Chennaione_mgr. Login is not case-sensitive.
+const base = (l: Location) => l.location.replace(/\s+/g, '');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+const userKey = (l: Location) => base(l).toLowerCase();
+const mgrName = (l: Location) => `${/^MBP/i.test(base(l)) ? base(l).toUpperCase() : cap(base(l))}_mgr`;
+const tmName = (l: Location) => mgrName(l).replace(/_mgr$/, '_tm');
 
 export const seedUsers: User[] = [
   { username: 'anand', name: 'Anand (Admin)', email: 'admin@example.com', role: 'admin' },
   { username: 'presenter', name: 'Demo Presenter', email: 'presenter@example.com', role: 'presenter' },
   ...seedLocations.flatMap((l): User[] => [
-    { username: `mgr.${slug(l.code)}`, name: `Manager ${l.code}`, email: `mgr.${slug(l.code)}@example.com`, role: 'manager', locationCode: l.code },
-    { username: `tm.${slug(l.code)}`, name: `Team member ${l.code}`, email: `tm.${slug(l.code)}@example.com`, role: 'member', locationCode: l.code },
+    { username: `${userKey(l)}_mgr`, name: mgrName(l), email: `${userKey(l)}_mgr@example.com`, role: 'manager', locationCode: l.code },
+    { username: `${userKey(l)}_tm`, name: tmName(l), email: `${userKey(l)}_tm@example.com`, role: 'member', locationCode: l.code },
   ]),
 ];
 
@@ -61,7 +66,7 @@ export function buildSeed(): DB {
         ...rest,
         id: id(),
         locationCode: l.code,
-        createdBy: `tm.${slug(l.code)}`,
+        createdBy: `${userKey(l)}_tm`,
         createdWeek: prev,
         holds: hold ? [{ id: `H-${n}`, from: d(hold.from), dependency: hold.dep }] : [],
         updates: { [prev]: upd },
@@ -73,8 +78,8 @@ export function buildSeed(): DB {
   const locationWeeks: LocationWeek[] = seedLocations.map((l, i) => {
     const kind = i % 6 === 0 ? 'red' : i % 4 === 1 ? 'amber' : 'green';
     const base: LocationWeek = { weekId: wk, locationCode: l.code, status: kind };
-    if (kind !== 'red') Object.assign(base, { submittedBy: `tm.${slug(l.code)}`, submittedAt: new Date(Date.now() - 86400000).toISOString() });
-    if (kind === 'green') Object.assign(base, { reviewedBy: `mgr.${slug(l.code)}`, reviewedAt: new Date(Date.now() - 3600000).toISOString() });
+    if (kind !== 'red') Object.assign(base, { submittedBy: `${userKey(l)}_tm`, submittedAt: new Date(Date.now() - 86400000).toISOString() });
+    if (kind === 'green') Object.assign(base, { reviewedBy: `${userKey(l)}_mgr`, reviewedAt: new Date(Date.now() - 3600000).toISOString() });
     return base;
   });
   // Last week: all green, as history.
@@ -91,7 +96,7 @@ export function buildSeed(): DB {
   ];
 
   return {
-    version: 4,
+    version: 5,
     locations: seedLocations,
     users: seedUsers,
     tasks,
