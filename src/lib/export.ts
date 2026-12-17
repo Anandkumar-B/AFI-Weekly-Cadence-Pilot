@@ -7,21 +7,23 @@ import { ragLabel } from '../components/Status';
 
 function rowsFor(db: DB, locs: Location[], weekId: string) {
   return locs.flatMap((l) =>
-    tasksForWeek(db.tasks, l.code, weekId).map((t) => ({
-      'Task ID': t.id,
+    tasksForWeek(db.tasks, l.code, weekId).map((t, i) => ({
+      'S.No': i + 1,
       'Location Code': l.code,
-      Location: l.location,
-      'Meeting Date': fmtDate(weekId),
+      'Building(s)': t.buildings ?? '',
       'Point Type': t.pointType,
-      Title: t.title,
-      "This Week's Update": updateFor(t, weekId).text,
-      Status: t.status,
+      Point: t.title,
+      "Status / This Week's Update": updateFor(t, weekId).text,
+      'Task Status': t.status,
       'Start Date': fmtDate(t.startDate),
-      'Target Date': fmtDate(t.targetDate),
-      'Completion Date': fmtDate(t.completionDate),
-      'On-hold Days': holdDays(t),
+      'Actual Closure Date': fmtDate(t.completionDate),
       'Ageing (days)': ageing(t),
+      'Target Date': fmtDate(t.targetDate),
+      Remarks: t.remarks ?? '',
+      'On-hold Days': holdDays(t),
       Overdue: isOverdue(t) ? 'Yes' : 'No',
+      'Meeting Date': fmtDate(weekId),
+      'Task ID': t.id,
     })),
   );
 }

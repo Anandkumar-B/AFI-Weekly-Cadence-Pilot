@@ -6,7 +6,7 @@ const L = (code: string, country: string, state: string, city: string, location:
   ({ code, country, state, city, location, building, floor, active: true });
 
 export const seedLocations: Location[] = [
-  L('IN-CHN-01', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 1', 'Tower A', 'Floor 3'),
+  L('IN-CHN-01', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 1', 'Chennai One', 'Floor 3'),
   L('IN-CHN-02', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 2', 'Tower B'),
   L('IN-CHN-03', 'India', 'Tamil Nadu', 'Chennai', 'Chennai Site 3', 'Block C', 'Floor 1'),
   L('IN-CBE-01', 'India', 'Tamil Nadu', 'Coimbatore', 'Coimbatore Site 1', 'Building 1'),

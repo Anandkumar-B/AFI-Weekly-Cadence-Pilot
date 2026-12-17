@@ -38,6 +38,8 @@ export interface Task {
   startDate: string;
   targetDate: string;
   completionDate?: string;
+  buildings?: string; // one or more, e.g. "Chennai One / Featherlite"
+  remarks?: string;
   holds: Hold[];
   updates: Record<string, string>; // weekId -> this week's update text
   createdBy: string;

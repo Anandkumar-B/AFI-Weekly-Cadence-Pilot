@@ -8,25 +8,28 @@ export function TaskTable({ tasks, weekId, big }: { tasks: Task[]; weekId: strin
     <div className="table-wrap">
       <table className={big ? 'tasks big' : 'tasks'}>
         <thead>
-          <tr><th>Point</th><th>This week's update</th><th>Status</th><th>Start</th><th>Target</th><th>Completed</th><th>Ageing</th></tr>
+          <tr><th>#</th><th>Building(s)</th><th>Point</th><th>Status / update</th><th>Start</th><th>Actual closure</th><th>Ageing</th><th>Target</th><th>Remarks</th></tr>
         </thead>
         <tbody>
-          {tasks.map((t) => {
+          {tasks.map((t, i) => {
             const open = t.holds.find((h) => !h.to);
             return (
               <tr key={t.id}>
-                <td><strong>{t.title}</strong><div className="muted small">{t.id}</div></td>
-                <td>{updateFor(t, weekId).text}</td>
+                <td className="num">{i + 1}</td>
+                <td>{t.buildings}</td>
+                <td><strong>{t.title}</strong></td>
                 <td>
-                  <span className={`st st-${t.status.replace(' ', '-').toLowerCase()}`}>{t.status}</span>
+                  {updateFor(t, weekId).text}
+                  <div><span className={`st st-${t.status.replace(' ', '-').toLowerCase()}`}>{t.status}</span></div>
                   {open && <div className="muted small">Waiting on: {open.dependency}</div>}
                 </td>
                 <td>{fmtDate(t.startDate)}</td>
-                <td>{fmtDate(t.targetDate)}</td>
                 <td>{fmtDate(t.completionDate)}</td>
                 <td className="num">
                   {ageing(t)}d{isOverdue(t) && <div className="overdue">Overdue</div>}
                 </td>
+                <td>{fmtDate(t.targetDate)}</td>
+                <td>{t.remarks}</td>
               </tr>
             );
           })}

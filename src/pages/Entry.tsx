@@ -68,6 +68,7 @@ export default function Entry() {
                 <span className={`st st-${t.status.replace(' ', '-').toLowerCase()}`}>{t.status}</span>
               </div>
               <h4>{t.title}</h4>
+              {t.buildings && <div className="muted small">{t.buildings}</div>}
               <p className={u.copied ? 'muted italic' : ''}>{u.text || <i className="muted">No update yet</i>}{u.copied && ' (last week)'}</p>
               <div className="muted small">Start {fmtDate(t.startDate)} · Target {fmtDate(t.targetDate)} · Ageing {ageing(t)}d {isOverdue(t) && <b className="overdue">Overdue</b>}</div>
               {!locked && <button onClick={() => setEditing({ ...t, updates: { ...t.updates, [wk]: u.text } })}>Edit</button>}
@@ -118,10 +119,12 @@ function TaskEditor({ task, weekId, onClose }: { task: Task; weekId: string; onC
             {POINT_TYPES.map((p) => <option key={p}>{p}</option>)}
           </select>
         </label>
-        <label>Title<input value={t.title} onChange={(e) => set({ title: e.target.value })} /></label>
+        <label>Point<input value={t.title} onChange={(e) => set({ title: e.target.value })} /></label>
+        <label>Building(s)<input value={t.buildings ?? ''} placeholder="e.g. Chennai One / Featherlite" onChange={(e) => set({ buildings: e.target.value })} /></label>
         <label>This week's update
           <textarea rows={3} value={t.updates[weekId] ?? ''} onChange={(e) => set({ updates: { ...t.updates, [weekId]: e.target.value } })} />
         </label>
+        <label>Remarks<input value={t.remarks ?? ''} onChange={(e) => set({ remarks: e.target.value })} /></label>
         <label>Status
           <select value={t.status} onChange={(e) => changeStatus(e.target.value as TaskStatus)}>
             {STATUSES.map((s) => <option key={s}>{s}</option>)}
@@ -133,7 +136,7 @@ function TaskEditor({ task, weekId, onClose }: { task: Task; weekId: string; onC
         <div className="grid3">
           <label>Start date<input type="date" value={t.startDate} onChange={(e) => set({ startDate: e.target.value })} /></label>
           <label>Target date<input type="date" value={t.targetDate} onChange={(e) => set({ targetDate: e.target.value })} /></label>
-          <label>Completion date<input type="date" value={t.completionDate ?? ''} disabled={t.status !== 'Completed'} onChange={(e) => set({ completionDate: e.target.value || undefined })} /></label>
+          <label>Actual closure date<input type="date" value={t.completionDate ?? ''} disabled={t.status !== 'Completed'} onChange={(e) => set({ completionDate: e.target.value || undefined })} /></label>
         </div>
         {t.holds.length > 0 && (
           <div className="muted small">Hold history: {t.holds.map((h) => `${fmtDate(h.from)} to ${h.to ? fmtDate(h.to) : 'now'} (${h.dependency})`).join('; ')}</div>
